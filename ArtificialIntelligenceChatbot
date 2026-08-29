@@ -1,0 +1,43 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class SimpleAIChatbot {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Map<String, String> faq = new HashMap<>();
+
+        faq.put("hello", "Hello! How can I assist you today?");
+        faq.put("hi", "Hi there! What can I help you with?");
+        faq.put("name", "I am a simple rule-based AI chatbot.");
+        faq.put("help", "I can answer basic questions about our system services.");
+        faq.put("hours", "Our support desk operates 24/7 online.");
+        faq.put("bye", "Goodbye! Have a great day.");
+
+        System.out.println("=== AI Chatbot (Type 'bye' to exit) ===");
+
+        while (true) {
+            System.out.print("\nYou: ");
+            String input = scanner.nextLine().toLowerCase().trim();
+
+            if (input.equalsIgnoreCase("bye")) {
+                System.out.println("Bot: " + faq.get("bye"));
+                break;
+            }
+
+            boolean matched = false;
+            for (String key : faq.keySet()) {
+                if (input.contains(key)) {
+                    System.out.println("Bot: " + faq.get(key));
+                    matched = true;
+                    break;
+                }
+            }
+
+            if (!matched) {
+                System.out.println("Bot: I'm sorry, I didn't quite understand that. Try asking about our name, support hours, or type 'help'.");
+            }
+        }
+        scanner.close();
+    }
+}
